@@ -310,8 +310,10 @@ nav {
 /* Installed as a PWA the registry has no browser chrome, so the primary
    destinations have to live on the page. Hidden from wide viewports, where the
    header already carries them. */
+/* The tab bar is a <nav> too, so undo the top bar's anchoring. */
 .tabbar {
   position: fixed;
+  top: auto;
   left: 0;
   right: 0;
   bottom: 0;
@@ -319,6 +321,8 @@ nav {
   display: flex;
   background: var(--panel);
   border-top: 1px solid var(--border);
+  border-bottom: 0;
+  padding-top: 0;
   padding-bottom: var(--safe-bottom);
 }
 .tabbar a {
