@@ -33,6 +33,8 @@ RUN useradd --system --uid 10001 zed \
 WORKDIR /app
 COPY --from=build /work/zed-web-server.rs/target/release/zed-web-server /usr/local/bin/zed-web-server
 COPY --from=build /work/zed-web-server.rs/static ./static
+# The server audits this contract at startup and exits without it.
+COPY --from=build /work/zed-web-server.rs/.cli-flags.toml ./.cli-flags.toml
 USER zed
 ENV BIND_ADDR=0.0.0.0:8081
 EXPOSE 8081

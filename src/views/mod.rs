@@ -4,5 +4,6 @@ pub mod components;
 pub mod dependency_graph;
 pub mod layout;
 pub mod onboarding;
+pub mod storage;
 
 pub use layout::{PageContext, layout};
