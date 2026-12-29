@@ -299,7 +299,11 @@ mod tests {
         // declares, so pinning that spelling pinned a contract violation.
         let contract = include_str!("../.cli-flags.toml");
         assert!(contract.lines().any(|line| line.trim() == "load = false"));
-        assert!(!contract.lines().any(|line| line.trim_start().starts_with("dotenv")));
+        assert!(
+            !contract
+                .lines()
+                .any(|line| line.trim_start().starts_with("dotenv"))
+        );
         assert!(contract.lines().any(|line| line.trim() == "files = []"));
     }
 

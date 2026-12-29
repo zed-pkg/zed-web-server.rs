@@ -229,7 +229,7 @@ mod tests {
     #[test]
     fn contract_keeps_dual_no_dotenv_isolation_and_secret_ignores() {
         let contract = include_str!("../.cli-flags.toml");
-        assert!(contract.lines().any(|line| line.trim() == "dotenv = false"));
+        assert!(contract.lines().any(|line| line.trim() == "load = false"));
         assert!(contract.lines().any(|line| line.trim() == "files = []"));
         for key in [
             "DATABASE_URL",
